@@ -13,42 +13,39 @@ return new class extends Migration
 {
     Schema::create('projects', function (Blueprint $table) {
 
-        $table->id();
+    $table->id();
 
-        // Basic Information
-        $table->string('client_name');
-        $table->string('project_name');
+    // Basic Information
+    $table->string('name');
+    $table->string('client_name');
 
-        // Enum values
-        $table->string('platform');
-        $table->string('status')->default('Planning');
-        $table->string('priority')->default('Medium');
+    // Project Details
+    $table->string('platform');
+    $table->string('status')->default('Pending');
+    $table->string('priority')->default('Medium');
 
-        // Relationships
-        $table->foreignId('assigned_to')
-            ->nullable()
-            ->constrained('users')
-            ->nullOnDelete();
+    // Dates
+    $table->date('deadline')->nullable();
 
-        $table->foreignId('created_by')
-            ->constrained('users')
-            ->cascadeOnDelete();
+    // Description
+    $table->longText('description')->nullable();
 
-        // Dates
-        $table->date('start_date')->nullable();
+    // Progress
+    $table->unsignedTinyInteger('progress')->default(0);
 
-        $table->date('completed_date')->nullable();
+    // Relationships
+    $table->foreignId('assigned_to')
+        ->nullable()
+        ->constrained('users')
+        ->nullOnDelete();
 
-        // Auto calculated later
-        $table->unsignedTinyInteger('progress')
-            ->default(0);
+    $table->foreignId('created_by')
+        ->constrained('users')
+        ->cascadeOnDelete();
 
-        // Optional Notes
-        $table->longText('notes')->nullable();
+    $table->timestamps();
 
-        $table->timestamps();
-
-    });
+});
 }
 
     /**

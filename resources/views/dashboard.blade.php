@@ -1,5 +1,11 @@
 <x-app-layout>
+@php
 
+$pageTitle = 'Dashboard';
+
+$pageDescription = 'Welcome back! Here is your workspace overview.';
+
+@endphp
 <div class="space-y-8">
 
     <!-- Hero Section -->

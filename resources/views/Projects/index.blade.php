@@ -1,32 +1,41 @@
-<x-app-layout>
+@php
 
+$pageTitle = 'Projects';
+
+$pageDescription = 'Manage all client projects from one place.';
+
+@endphp
+<x-app-layout>
+@if(session('success'))
+
+<div class="mb-6 rounded-xl bg-green-100 border border-green-300 text-green-800 p-4">
+
+    {{ session('success') }}
+
+</div>
+
+@endif
 <div class="space-y-8">
 
     <div class="flex items-center justify-between">
 
         <div>
 
-            <h1 class="text-3xl font-bold">
-
-                Projects
-
-            </h1>
+            <h1 class="text-3xl font-bold text-slate-900">
+    Projects Workspace
+</h1>
 
             <p class="text-gray-500 mt-2">
-
-                Manage all company projects.
-
-            </p>
+    Manage Shopify, WordPress and client projects from one place.
+</p>
 
         </div>
 
-        <a href="{{ route('projects.create') }}">
+        <a
+    href="{{ route('projects.create') }}"
+    class="inline-flex items-center px-5 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition">
 
-<x-ui.buttons.primary>
-
-+ New Project
-
-</x-ui.buttons.primary>
+    + New Project
 
 </a>
 
@@ -55,29 +64,118 @@
 
         </div>
 
-        <div class="text-center py-24">
+        @if($projects->count())
 
-            <h2 class="text-2xl font-bold">
+<div class="overflow-hidden rounded-xl border border-gray-200">
 
-                No Projects Yet
+    <table class="w-full">
 
-            </h2>
+        <thead class="bg-gray-50">
 
-            <p class="text-gray-500 mt-2">
+            <tr>
 
-                Create your first project to get started.
+                <th class="text-left p-4">Project</th>
+                <th class="text-left p-4">Client</th>
+                <th class="text-left p-4">Platform</th>
+                <th class="text-left p-4">Status</th>
+                <th class="text-left p-4">Priority</th>
+                <th class="text-left p-4">Actions</th>
 
-            </p>
+            </tr>
 
-            <a
-                href="{{ route('projects.create') }}"
-                class="inline-block mt-6 bg-blue-600 text-white px-6 py-3 rounded-xl">
+        </thead>
 
-                + Create Project
+        <tbody>
 
-            </a>
+        @foreach($projects as $project)
 
-        </div>
+            <tr class="border-t hover:bg-slate-50 transition duration-200">
+
+                <td class="p-4 font-medium">
+                    {{ $project->name }}
+                </td>
+
+                <td class="p-4">
+                    {{ $project->client_name }}
+                </td>
+
+                <td class="p-4">
+                    {{ $project->platform }}
+                </td>
+
+                <td class="p-4">
+                    <x-ui.badges.status-badge
+    :status="$project->status"
+/>
+                </td>
+
+                <td class="p-4">
+                    <x-ui.badges.priority-badge
+    :priority="$project->priority"
+/>
+                </td>
+
+                <td class="p-4">
+
+    <div class="flex items-center gap-4">
+
+        <a
+    href="{{ route('projects.show', $project) }}"
+    class="text-blue-600 hover:text-blue-800 font-medium">
+
+    View
+
+</a>
+
+        <a
+    href="{{ route('projects.edit', $project) }}"
+    class="text-green-600 hover:text-green-800 font-medium">
+            Edit
+        </a>
+
+        <a href="#" class="text-red-600 hover:text-red-800 font-medium">
+            Delete
+        </a>
+
+    </div>
+
+</td>
+
+            </tr>
+
+        @endforeach
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="mt-6">
+
+    {{ $projects->links() }}
+
+</div>
+
+@else
+
+<div class="text-center py-24">
+
+    <h2 class="text-2xl font-bold">
+
+        No Projects Yet
+
+    </h2>
+
+    <p class="text-gray-500 mt-2">
+
+        Create your first project to get started.
+
+    </p>
+
+</div>
+
+@endif
 
     </div>
 
