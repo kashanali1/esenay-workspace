@@ -10,7 +10,8 @@
 
 <p class="text-slate-500">
 
-    {{ $pageDescription ?? 'Welcome back 👋' }}
+    Good {{ now()->format('H') < 12 ? 'Morning' : (now()->format('H') < 17 ? 'Afternoon' : 'Evening') }},
+    {{ Auth::user()->name }}
 
 </p>
 
@@ -20,9 +21,25 @@
 
         <input
             type="text"
-            placeholder="Search..."
+            placeholder="Search projects, employees or tasks..."
             class="w-96 rounded-xl border border-slate-200 px-5 py-3 focus:ring-2 focus:ring-blue-500">
 
+        <div class="text-right">
+
+    <p class="text-sm text-slate-500">
+
+        {{ now()->format('l') }}
+
+    </p>
+
+    <p class="font-semibold">
+
+        {{ now()->format('d M Y') }}
+
+    </p>
+
+</div>
+            
         <button class="text-2xl">
 
             🔔

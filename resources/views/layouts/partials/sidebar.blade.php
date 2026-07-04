@@ -58,7 +58,7 @@
 {{ request()->routeIs('projects.*')
     ? 'bg-blue-50 border-blue-600 text-blue-600 font-semibold'
     : 'border-transparent text-slate-600 hover:bg-slate-100 hover:border-slate-300'
-}}"">
+}}">
 
                 <x-heroicon-o-folder class="w-5 h-5"/>
 
@@ -108,34 +108,47 @@
 
     <!-- User -->
 
-    <div class="border-t p-6">
+    <div class="border-t p-6 space-y-4">
 
-        <div class="flex items-center">
+    <div class="flex items-center">
 
-            <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
+        <div class="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
 
-                {{ strtoupper(substr(Auth::user()->name,0,1)) }}
+            {{ strtoupper(substr(Auth::user()->name,0,1)) }}
 
-            </div>
+        </div>
 
-            <div class="ml-3">
+        <div class="ml-3">
 
-                <p class="font-semibold">
+            <p class="font-semibold">
 
-                    {{ Auth::user()->name }}
+                {{ Auth::user()->name }}
 
-                </p>
+            </p>
 
-                <p class="text-sm text-slate-500">
+            <p class="text-sm text-slate-500">
 
-                    Developer
+                Administrator
 
-                </p>
-
-            </div>
+            </p>
 
         </div>
 
     </div>
+
+    <form method="POST" action="{{ route('logout') }}">
+
+        @csrf
+
+        <button
+            class="w-full rounded-xl border border-red-200 text-red-600 py-3 hover:bg-red-50 transition">
+
+            Logout
+
+        </button>
+
+    </form>
+
+</div>
 
 </aside>

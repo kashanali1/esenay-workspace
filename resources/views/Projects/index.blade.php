@@ -133,9 +133,27 @@ $pageDescription = 'Manage all client projects from one place.';
             Edit
         </a>
 
-        <a href="#" class="text-red-600 hover:text-red-800 font-medium">
-            Delete
-        </a>
+        <form
+    method="POST"
+    action="{{ route('projects.destroy',$project) }}"
+    onsubmit="return confirm('Are you sure you want to delete this project?')"
+>
+
+@csrf
+
+@method('DELETE')
+
+
+<button
+    class="text-red-600 hover:text-red-800 font-medium"
+>
+
+Delete
+
+</button>
+
+
+</form>
 
     </div>
 

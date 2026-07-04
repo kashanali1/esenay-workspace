@@ -45,10 +45,16 @@ class ProjectController extends Controller
     return view('projects.edit', compact('project'));
 }
 
-    public function update(Request $request,string $id)
-    {
+    public function update(StoreProjectRequest $request, Project $project)
+{
+    $project->update(
+        $request->validated()
+    );
 
-    }
+    return redirect()
+        ->route('projects.show', $project)
+        ->with('success', 'Project updated successfully!');
+}
 
     public function destroy(Project $project)
 {
@@ -56,6 +62,6 @@ class ProjectController extends Controller
 
     return redirect()
         ->route('projects.index')
-        ->with('success', 'Project deleted successfully.');
+        ->with('success','Project deleted successfully!');
 }
 }
